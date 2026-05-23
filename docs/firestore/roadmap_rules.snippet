@@ -1,0 +1,42 @@
+    // ── Smart Roadmap (Nexora) — paste inside match /databases/{database}/documents { ... }
+    // Doc id pattern must match RoadmapService._progressDocId: `${uid}__${progressKey}`
+
+    function roadmapSignedIn() {
+      return request.auth != null;
+    }
+
+    function roadmapProgressDocOwnedByRequestUser(docId) {
+      return roadmapSignedIn()
+        && docId.matches('^' + request.auth.uid + '__.*');
+    }
+
+    // Public read so guests can load optional CMS overrides (writes via Admin SDK only).
+    match /roadmaps/{templateKey} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /roadmap_progress/{docId} {
+      allow read: if roadmapProgressDocOwnedByRequestUser(docId);
+
+      allow create: if roadmapProgressDocOwnedByRequestUser(docId)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasAll(['uid', 'progressKey', 'templateKey']);
+
+      allow update: if roadmapProgressDocOwnedByRequestUser(docId)
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.uid == request.auth.uid;
+
+      allow delete: if roadmapProgressDocOwnedByRequestUser(docId)
+        && resource.data.uid == request.auth.uid;
+    }
+
+    match /completed_nodes/{eventId} {
+      allow read: if roadmapSignedIn() && resource.data.uid == request.auth.uid;
+
+      allow create: if roadmapSignedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasAll(['uid', 'progressKey', 'templateKey', 'nodeId']);
+
+      allow update, delete: if false;
+    }

@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Nexora (Dev)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "flutterMode": "debug"
+    },
+    {
+      "name": "Nexora (Dev + dart-define override)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "flutterMode": "debug",
+      "toolArgs": [
+        "--dart-define=OPENROUTER_API_KEY=YOUR_OPENROUTER_API_KEY",
+        "--dart-define=GROQ_API_KEY=YOUR_GROQ_API_KEY",
+        "--dart-define=SARVAM_API_KEY=YOUR_SARVAM_API_KEY",
+        "--dart-define=QUIZAPI_KEY=YOUR_QUIZAPI_KEY",
+        "--dart-define=GEMINI_API_KEY=YOUR_GEMINI_API_KEY"
+      ]
+    },
+    {
+      "name": "Nexora (Release)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "flutterMode": "release",
+      "toolArgs": [
+        "--dart-define=OPENROUTER_API_KEY=YOUR_OPENROUTER_API_KEY",
+        "--dart-define=GROQ_API_KEY=YOUR_GROQ_API_KEY",
+        "--dart-define=SARVAM_API_KEY=YOUR_SARVAM_API_KEY",
+        "--dart-define=QUIZAPI_KEY=YOUR_QUIZAPI_KEY",
+        "--dart-define=GEMINI_API_KEY=YOUR_GEMINI_API_KEY"
+      ]
+    }
+  ]
+}
